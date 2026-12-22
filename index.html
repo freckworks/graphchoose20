@@ -227,7 +227,7 @@
     <div class="sky-line">============================================</div>
   </div>
   <div class="white">HOW TO PLAY:</div>
-  <div class="gray">1. Choose STUDY to study all 20 graph lines & equations first.</div>
+  <div class="gray">1. Choose STUDY to learn all 20 graph lines & equations first.</div>
   <div class="gray">2. Choose CHOOSE to take a 20-question randomized multiple-choice quiz.</div>
   <div class="gray">3. Identify each graph curve from the 4 choices as fast as you can!</div>
   <div class="sky-line">--------------------------------------------</div>
@@ -236,7 +236,7 @@
     <div style="text-align:center; margin-top:14px; font-weight:bold; color:#0c4a6e;">Select Mode:</div>
     <div class="mode-container">
       <button class="mode-btn btn-study" onclick="openStudy()">STUDY (20 Graphs)</button>
-      <button class="mode-btn btn-choose" onclick="startChoose()">CHOOSE (20 Questions)</button>
+      <button class="mode-btn btn-choose" onclick="startChoose()">CHOOSE (20 Quiz)</button>
     </div>
   </div>
 
@@ -244,7 +244,7 @@
 
   <div id="studyBox">
     <div class="study-top">
-      <span style="font-weight:900; color:#0369a1;">ALL 20 GRAPHS:</span>
+      <span style="font-weight:900; color:#0369a1;">ALL 20 REFERENCE GRAPHS:</span>
       <button class="back-btn" onclick="backToMenu()">← MENU</button>
     </div>
     <div class="study-grid" id="studyGrid"></div>
@@ -266,7 +266,7 @@
     <div id="resStats" class="cyan"></div>
     <div id="resRecord" class="yellow"></div>
     <div class="mode-container" style="margin:14px 0 0 0;">
-      <button class="mode-btn btn-study" onclick="openStudy()">STUDY AGAIN</button>
+      <button class="mode-btn btn-study" onclick="openStudy()">STUDY</button>
       <button class="mode-btn btn-choose" onclick="startChoose()">PLAY CHOOSE AGAIN</button>
     </div>
   </div>
@@ -434,8 +434,8 @@
 
   const menuAreaEl = document.getElementById('menuArea');
   const bigCountdownEl = document.getElementById('bigCountdown');
-  const trainBoxEl = document.getElementById('trainBox');
-  const trainGridEl = document.getElementById('trainGrid');
+  const studyBoxEl = document.getElementById('studyBox');
+  const studyGridEl = document.getElementById('studyGrid');
   const chooseBoxEl = document.getElementById('chooseBox');
   const qProgressEl = document.getElementById('qProgress');
   const missLabelEl = document.getElementById('missLabel');
@@ -449,7 +449,7 @@
     if (bestTime !== null) {
       bestDisplayEl.textContent = `Personal Best (Choose 20): ${bestTime.toFixed(2)} seconds`;
     } else {
-      bestDisplayEl.textContent = '20 Graph Patterns — Study in TRAIN, Race in CHOOSE!';
+      bestDisplayEl.textContent = '20 Graph Patterns — Learn in STUDY, Race in CHOOSE!';
     }
   }
 
@@ -461,25 +461,25 @@
   function backToMenu() {
     clearTimers();
     isCountingDown = false;
-    trainBoxEl.style.display = 'none';
+    studyBoxEl.style.display = 'none';
     chooseBoxEl.style.display = 'none';
     resultBoxEl.style.display = 'none';
     bigCountdownEl.style.display = 'none';
     menuAreaEl.style.display = 'block';
   }
 
-  function openTrain() {
+  function openStudy() {
     if (isCountingDown) return;
     if (audioCtx.state === 'suspended') audioCtx.resume();
     menuAreaEl.style.display = 'none';
     resultBoxEl.style.display = 'none';
     chooseBoxEl.style.display = 'none';
-    trainBoxEl.style.display = 'block';
+    studyBoxEl.style.display = 'block';
 
-    trainGridEl.innerHTML = '';
+    studyGridEl.innerHTML = '';
     graphs20.forEach(g => {
       const card = document.createElement('div');
-      card.className = 'train-card';
+      card.className = 'study-card';
 
       const c = document.createElement('canvas');
       c.width = 200;
@@ -487,17 +487,17 @@
       renderGraphToCanvas(c, g, 2.5);
 
       const title = document.createElement('div');
-      title.className = 'train-name';
+      title.className = 'study-name';
       title.textContent = `${g.id}. ${g.name}`;
 
       const eq = document.createElement('div');
-      eq.className = 'train-eq';
+      eq.className = 'study-eq';
       eq.textContent = g.eq;
 
       card.appendChild(c);
       card.appendChild(title);
       card.appendChild(eq);
-      trainGridEl.appendChild(card);
+      studyGridEl.appendChild(card);
     });
   }
 
@@ -522,7 +522,7 @@
     startTime = null;
 
     menuAreaEl.style.display = 'none';
-    trainBoxEl.style.display = 'none';
+    studyBoxEl.style.display = 'none';
     resultBoxEl.style.display = 'none';
     chooseBoxEl.style.display = 'none';
     bigCountdownEl.style.display = 'flex';
