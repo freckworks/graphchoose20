@@ -79,7 +79,7 @@
     transform: translateY(3px);
     box-shadow: 0 1px 0 #0c4a6e;
   }
-  .btn-train { background: #38bdf8; color: #0c4a6e; }
+  .btn-study { background: #38bdf8; color: #0c4a6e; }
   .btn-choose { background: #ffb703; color: #0c4a6e; }
 
   #bigCountdown {
@@ -227,7 +227,7 @@
     <div class="sky-line">============================================</div>
   </div>
   <div class="white">HOW TO PLAY:</div>
-  <div class="gray">1. Choose TRAIN to study all 20 graph lines & equations first.</div>
+  <div class="gray">1. Choose STUDY to study all 20 graph lines & equations first.</div>
   <div class="gray">2. Choose CHOOSE to take a 20-question randomized multiple-choice quiz.</div>
   <div class="gray">3. Identify each graph curve from the 4 choices as fast as you can!</div>
   <div class="sky-line">--------------------------------------------</div>
@@ -235,19 +235,19 @@
   <div id="menuArea">
     <div style="text-align:center; margin-top:14px; font-weight:bold; color:#0c4a6e;">Select Mode:</div>
     <div class="mode-container">
-      <button class="mode-btn btn-train" onclick="openTrain()">TRAIN (20 Graphs)</button>
-      <button class="mode-btn btn-choose" onclick="startChoose()">CHOOSE (20 Quiz)</button>
+      <button class="mode-btn btn-study" onclick="openStudy()">STUDY (20 Graphs)</button>
+      <button class="mode-btn btn-choose" onclick="startChoose()">CHOOSE (20 Questions)</button>
     </div>
   </div>
 
   <div id="bigCountdown"></div>
 
-  <div id="trainBox">
-    <div class="train-top">
-      <span style="font-weight:900; color:#0369a1;">ALL 20 REFERENCE GRAPHS:</span>
+  <div id="studyBox">
+    <div class="study-top">
+      <span style="font-weight:900; color:#0369a1;">ALL 20 GRAPHS:</span>
       <button class="back-btn" onclick="backToMenu()">← MENU</button>
     </div>
-    <div class="train-grid" id="trainGrid"></div>
+    <div class="study-grid" id="studyGrid"></div>
   </div>
 
   <div id="chooseBox">
@@ -266,7 +266,7 @@
     <div id="resStats" class="cyan"></div>
     <div id="resRecord" class="yellow"></div>
     <div class="mode-container" style="margin:14px 0 0 0;">
-      <button class="mode-btn btn-train" onclick="openTrain()">TRAIN</button>
+      <button class="mode-btn btn-study" onclick="openStudy()">STUDY AGAIN</button>
       <button class="mode-btn btn-choose" onclick="startChoose()">PLAY CHOOSE AGAIN</button>
     </div>
   </div>
